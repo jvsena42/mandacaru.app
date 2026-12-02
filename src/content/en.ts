@@ -5,7 +5,7 @@ export const en: Content = {
   ogLocale: 'en_US',
   path: '/',
   meta: {
-    title: 'Mandacaru — Run a Bitcoin full node on your Android phone',
+    title: 'Mandacaru — Your mobile Bitcoin node',
     description:
       'Mandacaru is a free, open-source Bitcoin validating node for Android. Powered by Utreexo and Floresta, it needs about 260 MB of storage, syncs in minutes and ships a built-in Electrum server for your wallet.',
     keywords:

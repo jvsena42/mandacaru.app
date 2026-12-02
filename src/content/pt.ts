@@ -5,7 +5,7 @@ export const pt: Content = {
   ogLocale: 'pt_BR',
   path: '/pt/',
   meta: {
-    title: 'Mandacaru — Rode um nó completo de Bitcoin no seu celular Android',
+    title: 'Mandacaru — Seu nó Bitcoin no celular',
     description:
       'Mandacaru é um nó validador de Bitcoin gratuito e de código aberto para Android. Com Utreexo e Floresta, ocupa cerca de 260 MB, sincroniza em minutos e traz um servidor Electrum embutido para a sua carteira.',
     keywords:
