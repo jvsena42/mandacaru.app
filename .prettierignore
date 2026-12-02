@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+package-lock.json
+public
+index.html
+pt/index.html
+.lighthouseci
+playwright-report
+test-results
