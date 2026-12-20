@@ -136,7 +136,8 @@ describe('tilt', () => {
     el.dispatchEvent(new MouseEvent('pointerleave'));
     expect(el.style.getPropertyValue('--ry')).toBe('0deg');
     mag.dispatchEvent(new MouseEvent('pointermove', { clientX: 100, clientY: 50 }));
-    expect(mag.style.transform).toContain('translate(9.0px');
+    // jsdom >= 31 serializes like a browser: `translate(9.0px, 0.0px)` reads back as `translate(9px)`.
+    expect(mag.style.transform).toMatch(/^translate\(9(\.0)?px(, 0(\.0)?px)?\)$/);
     mag.dispatchEvent(new MouseEvent('pointerleave'));
     expect(mag.style.transform).toBe('');
   });
