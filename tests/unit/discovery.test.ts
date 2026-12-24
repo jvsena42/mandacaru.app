@@ -45,6 +45,10 @@ describe('llms.txt', () => {
     for (const link of links) expect(link).toMatch(/^https:\/\//);
   });
 
+  it('mentions syncing with Pubky', () => {
+    expect(txt).toContain('Sync with Pubky');
+  });
+
   it('mentions the version and both language versions', () => {
     expect(txt).toContain('v0.17.0');
     expect(txt).toContain('https://mandacaru.app/pt/');
@@ -53,6 +57,13 @@ describe('llms.txt', () => {
 
 describe('llms-full.txt', () => {
   const full = buildLlmsFullTxt(LOCALES, 'v0.17.0');
+
+  it('describes syncing with Pubky in both languages', () => {
+    for (const locale of LOCALES) {
+      expect(full).toContain(`## ${locale.pubky.title}`);
+      for (const point of locale.pubky.points) expect(full).toContain(`- ${point}`);
+    }
+  });
 
   it('contains every FAQ in both languages, without HTML', () => {
     for (const locale of LOCALES) {

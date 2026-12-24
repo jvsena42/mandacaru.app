@@ -149,6 +149,29 @@ export const en: Content = {
       },
     ],
   },
+  pubky: {
+    title: 'Your sync progress, wherever you go',
+    lead: 'Sign in with Pubky Ring and Mandacaru backs up your node’s accumulator to your own Pubky account, so your next device doesn’t start from scratch.',
+    points: [
+      'Continue on a new phone',
+      'Catch up from your other devices',
+      'Catch up from the people you follow, if you choose',
+      'Your wallet is never uploaded',
+    ],
+    note: 'Optional, for mainnet. No account? Create one at <a href="https://pubky.app">pubky.app</a>, then export your key to <a href="https://pubkyring.app">Pubky Ring</a>.',
+    shots: [
+      {
+        key: 'signed_out',
+        title: 'Sign in',
+        alt: 'Sync with Pubky card in Settings, listing its benefits above a “Sign in with Pubky Ring” button.',
+      },
+      {
+        key: 'signed_in',
+        title: 'Backed up',
+        alt: 'Sync with Pubky card after signing in, saved at block 981,444, with switches to share publicly and to use friends’ accumulators.',
+      },
+    ],
+  },
   start: {
     title: 'Up and running in three steps',
     lead: 'No terminal, no config files.',
@@ -217,6 +240,10 @@ export const en: Content = {
       {
         q: 'What is Utreexo?',
         a: 'Utreexo is a dynamic hash-based accumulator. Instead of storing every unspent output, the node keeps a handful of Merkle roots, and each transaction carries a proof that the coins it spends exist.',
+      },
+      {
+        q: 'What does syncing with Pubky do?',
+        a: 'It saves your node’s accumulator, a small summary of the coins that exist, to your Pubky account. A new phone or another device signed in to the same account can continue from there. The backup is private unless you turn on sharing, and your wallet is never uploaded. If you choose to use friends’ accumulators, your node trusts their starting point and still validates every block after it.',
       },
       {
         q: 'Is it free? Is it open source?',

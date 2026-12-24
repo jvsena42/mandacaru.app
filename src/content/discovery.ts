@@ -52,6 +52,7 @@ Key facts:
 - Platform: Android 10 (API 29)+, arm64-v8a devices and x86_64 emulators. No iOS (background execution limits).
 - Storage: about 260 MB of chain state on mainnet thanks to Utreexo.
 - Networks: Mainnet, Testnet, Testnet4, Signet, Regtest.
+- Sync with Pubky (optional, mainnet, since v0.18.0): signing in with Pubky Ring backs up the node's Utreexo accumulator to the user's own Pubky account, so a new phone or another device can continue from there. The backup is private by default. Users can opt in to sharing it publicly or to catching up from the people they follow. Wallet data is never uploaded.
 - Distribution: GitHub releases and Obtainium; not on Google Play or F-Droid.
 - It is a node, not a wallet. Pair a wallet through the built-in Electrum server.
 
@@ -70,6 +71,8 @@ Key facts:
 - [Utreexo](${SITE.utreexo}): accumulator research by Tadge Dryja (MIT DCI)
 
 ## Optional
+- [Pubky](https://pubky.app): where to create the account used by Sync with Pubky
+- [Pubky Ring](https://pubkyring.app): key manager app used to sign in
 - [Floresta Wallet](${SITE.florestaWallet}): companion wallet client running Floresta
 - [Website source](${SITE.siteRepo})
 `;
@@ -86,6 +89,8 @@ function section(c: Content, version?: string): string {
   lines.push(`## ${c.how.title}`, '', c.how.lead, '');
   lines.push(...c.how.steps.map((s, i) => `${i + 1}. **${s.title}**: ${stripTags(s.text)}`), '');
   lines.push(`### ${c.how.trustTitle}`, '', stripTags(c.how.trustText), '');
+  lines.push(`## ${c.pubky.title}`, '', c.pubky.lead, '', ...c.pubky.points.map((p) => `- ${p}`), '');
+  lines.push(stripTags(c.pubky.note), '');
   lines.push(`## ${c.start.title}`, '');
   lines.push(...c.start.steps.map((s, i) => `${i + 1}. **${s.title}**: ${stripTags(s.text)}`), '');
   lines.push(`## ${c.download.title}`, '', c.download.lead, '');

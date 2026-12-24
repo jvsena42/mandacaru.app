@@ -1168,6 +1168,63 @@ main:focus {
   color: var(--muted);
 }
 
+/* ---------- Sync with Pubky ---------- */
+
+.pubky {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.pubky .checklist {
+  margin-block: 28px;
+}
+
+.pubky__note {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.pubky__shots {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+@media (width <= 980px) {
+  .pubky {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pubky__shots {
+    justify-content: center;
+  }
+}
+
+@media (width <= 600px) {
+  .pubky__shots {
+    gap: 12px;
+  }
+
+  .pubky__shots .phone-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .pubky__shots .phone {
+    width: 100%;
+  }
+
+  .pubky__shots .phone__frame {
+    padding: 6px;
+    border-radius: 24px;
+  }
+
+  .pubky__shots .phone__screen {
+    border-radius: 18px;
+  }
+}
+
 /* ---------- Get started ---------- */
 
 .steps {
