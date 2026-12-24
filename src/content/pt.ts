@@ -149,6 +149,29 @@ export const pt: Content = {
       },
     ],
   },
+  pubky: {
+    title: 'Sua sincronização vai com você',
+    lead: 'Entre com o Pubky Ring e o Mandacaru guarda o acumulador do seu nó na sua própria conta Pubky. Assim, o próximo aparelho não começa do zero.',
+    points: [
+      'Continue em um celular novo',
+      'Recupere o atraso a partir dos seus outros aparelhos',
+      'Aproveite o progresso de quem você segue, se quiser',
+      'Sua carteira nunca é enviada',
+    ],
+    note: 'Opcional, para a mainnet. Não tem conta? Crie uma em <a href="https://pubky.app">pubky.app</a> e depois exporte sua chave para o <a href="https://pubkyring.app">Pubky Ring</a>.',
+    shots: [
+      {
+        key: 'signed_out',
+        title: 'Entrar',
+        alt: 'Cartão “Sync with Pubky” nas configurações, com os benefícios acima do botão “Sign in with Pubky Ring”.',
+      },
+      {
+        key: 'signed_in',
+        title: 'Progresso salvo',
+        alt: 'Cartão “Sync with Pubky” depois de entrar, salvo no bloco 981.444, com opções para compartilhar e para usar acumuladores de amigos.',
+      },
+    ],
+  },
   start: {
     title: 'Funcionando em três passos',
     lead: 'Sem terminal, sem arquivos de configuração.',
@@ -217,6 +240,10 @@ export const pt: Content = {
       {
         q: 'O que é Utreexo?',
         a: 'Utreexo é um acumulador dinâmico baseado em hashes. Em vez de guardar cada saída não gasta, o nó mantém algumas raízes de Merkle, e cada transação traz uma prova de que as moedas que ela gasta existem.',
+      },
+      {
+        q: 'Para que serve a sincronização com o Pubky?',
+        a: 'Ela salva o acumulador do seu nó, um pequeno resumo das moedas que existem, na sua conta Pubky. Um celular novo ou outro aparelho conectado à mesma conta pode continuar dali. O backup é privado, a menos que você ative o compartilhamento, e sua carteira nunca é enviada. Se você escolher usar os acumuladores de amigos, seu nó confia no ponto de partida deles e continua validando cada bloco seguinte.',
       },
       {
         q: 'É gratuito? É código aberto?',

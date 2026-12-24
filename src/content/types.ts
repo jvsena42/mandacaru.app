@@ -32,6 +32,12 @@ export interface Screen {
   alt: string;
 }
 
+export interface PubkyShot {
+  key: 'signed_out' | 'signed_in';
+  title: string;
+  alt: string;
+}
+
 export interface FaqItem {
   q: string;
   /** HTML */
@@ -117,6 +123,14 @@ export interface Content {
     dark: string;
     themeLabel: string;
     items: Screen[];
+  };
+  pubky: {
+    title: string;
+    lead: string;
+    points: string[];
+    /** HTML */
+    note: string;
+    shots: PubkyShot[];
   };
   start: { title: string; lead: string; steps: Step[] };
   download: {

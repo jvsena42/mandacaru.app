@@ -310,8 +310,38 @@ function screens(c: Content): string {
     </section>`;
 }
 
+function pubky(c: Content): string {
+  const p = c.pubky;
+  return `<section class="section section--alt" id="pubky" aria-labelledby="pubky-title">
+      <div class="container pubky">
+        <div class="pubky__copy" data-reveal>
+          <h2 class="section__title" id="pubky-title">${esc(p.title)}</h2>
+          <p class="section__lead">${esc(p.lead)}</p>
+          <ul class="checklist" role="list">
+            ${p.points.map((t) => `<li>${icon('check')}<span>${esc(t)}</span></li>`).join('\n            ')}
+          </ul>
+          <p class="pubky__note">${p.note}</p>
+        </div>
+        <ul class="pubky__shots" role="list">
+          ${p.shots
+            .map(
+              (s) => `<li class="phone-item" data-reveal>
+            <figure class="phone" data-tilt>
+              <div class="phone__frame">
+                <img class="phone__screen" src="/screenshots/pubky_${s.key}_360.webp" srcset="/screenshots/pubky_${s.key}_360.webp 360w, /screenshots/pubky_${s.key}_720.webp 720w" sizes="250px" width="360" height="780" alt="${esc(s.alt)}" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="phone__caption">${esc(s.title)}</figcaption>
+            </figure>
+          </li>`,
+            )
+            .join('\n          ')}
+        </ul>
+      </div>
+    </section>`;
+}
+
 function start(c: Content): string {
-  return `<section class="section section--alt" aria-labelledby="start-title">
+  return `<section class="section" aria-labelledby="start-title">
       <div class="container">
         <div class="section__header" data-reveal>
           <h2 class="section__title" id="start-title">${esc(c.start.title)}</h2>
@@ -459,6 +489,7 @@ export function renderPage(c: Content, opts: RenderOptions): string {
     ${features(c)}
     ${how(c)}
     ${screens(c)}
+    ${pubky(c)}
     ${start(c)}
     ${download(c)}
     ${nameStory(c)}

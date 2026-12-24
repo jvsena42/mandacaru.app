@@ -117,6 +117,15 @@ describe.each(pages)('rendered page ($locale.lang)', ({ locale, doc }) => {
     expect(link?.getAttribute('lang')).toBe(other.lang);
   });
 
+  it('shows the Pubky screenshots without tying them to the theme switch', () => {
+    const imgs = [...doc.querySelectorAll('#pubky img')];
+    expect(imgs.map((i) => i.getAttribute('src'))).toEqual([
+      '/screenshots/pubky_signed_out_360.webp',
+      '/screenshots/pubky_signed_in_360.webp',
+    ]);
+    for (const img of imgs) expect(img.hasAttribute('data-screen')).toBe(false);
+  });
+
   it('shows the release version', () => {
     expect(doc.querySelector('.release-pill')?.textContent).toContain('v0.17.0');
   });
